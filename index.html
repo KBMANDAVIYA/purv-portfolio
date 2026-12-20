@@ -458,9 +458,8 @@
         if (reduceMotion) drawStill();
       }
 
-      function launchLogoBurst() {
-        const logo = document.getElementById('brandLogo');
-        const rect = logo.getBoundingClientRect();
+      function launchNavBurst(element) {
+        const rect = element.getBoundingClientRect();
         burstOrigin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 
         // Send the existing background points outward from the logo like a starburst.
@@ -571,9 +570,15 @@
         window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
 
         // Gentle 3D tilt on the profile card; disabled on touch/reduced-motion devices.
-        const logo = document.getElementById('brandLogo');
-        logo.addEventListener('pointerenter', launchLogoBurst);
-        logo.addEventListener('focus', launchLogoBurst);
+        // Trigger the same starburst from the logo and every navigation link.
+        const navHotspots = [
+          document.getElementById('brandLogo'),
+          ...document.querySelectorAll('#navLinks a')
+        ];
+        navHotspots.forEach(item => {
+          item.addEventListener('pointerenter', () => launchNavBurst(item));
+          item.addEventListener('focus', () => launchNavBurst(item));
+        });
 
         const card = document.getElementById('heroCard');
         card.addEventListener('pointermove', e => {
