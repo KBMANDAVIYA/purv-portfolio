@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Purv Mandaviya — Computer Engineering student focused on Data Science, AI/ML and data analytics." />
+  <title>Purv Mandaviya | Data Science & AI/ML</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #142033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eaf1ff;
+      --shadow: 0 16px 45px rgba(15, 23, 42, .07);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(247,249,252,.88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(226,232,240,.8); }
+    nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 11px; color: var(--text); }
+    .hero { padding: 92px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-dark); background: var(--accent-soft); padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: .82rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.05; letter-spacing: -.065em; margin: 22px 0 18px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; padding: 12px 18px; font-weight: 700; border: 1px solid var(--line); transition: .2s ease; }
+    .btn-primary { color: white; background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 20px rgba(37,99,235,.18); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-secondary { background: var(--surface); }
+    .btn-secondary:hover { border-color: #93c5fd; color: var(--accent); transform: translateY(-2px); }
+    .hero-card { background: linear-gradient(145deg, #fff, #edf3ff); border: 1px solid #dbe6fa; border-radius: 28px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(37,99,235,.08); right: -70px; top: -70px; }
+    .avatar { width: 82px; height: 82px; border-radius: 24px; background: var(--accent); color: white; display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; letter-spacing: -.06em; position: relative; }
+    .hero-card h2 { margin: 20px 0 4px; font-size: 1.35rem; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; position: relative; }
+    .fact { background: rgba(255,255,255,.8); border: 1px solid #e1e9f7; border-radius: 14px; padding: 13px; }
+    .fact strong { display: block; font-size: 1rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 72px 0; }
+    .section-head { max-width: 690px; margin-bottom: 30px; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .13em; font-weight: 800; font-size: .75rem; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.05em; margin: 8px 0 10px; }
+    .section-desc { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 5px 20px rgba(15,23,42,.025); }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .focus-list { display: grid; gap: 14px; }
+    .focus-item { display: flex; gap: 13px; align-items: flex-start; }
+    .icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; }
+    .focus-item strong { display: block; margin-bottom: 2px; }
+    .focus-item small { color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .skill-card h3 { margin: 0 0 14px; font-size: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-flex; padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: #334155; font-size: .82rem; font-weight: 650; }
+    .note { margin-top: 18px; color: var(--muted); font-size: .88rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; transition: .2s ease; }
+    .project:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #cbdcfb; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .project-symbol { width: 46px; height: 46px; display: grid; place-items: center; background: var(--accent-soft); border-radius: 14px; color: var(--accent); font-size: 1.25rem; font-weight: 800; }
+    .project-type { color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .project h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.025em; }
+    .project p { color: var(--muted); margin: 0 0 17px; font-size: .94rem; }
+    .project .tags { margin-bottom: 18px; }
+    .project-links { display: flex; gap: 15px; font-size: .88rem; font-weight: 750; color: var(--accent); }
+    .project-links a:hover { text-decoration: underline; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 18px 1fr; gap: 15px; }
+    .timeline-mark { width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .timeline-content { padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .timeline-content:last-child { border: 0; }
+    .timeline-content h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .timeline-meta { color: var(--accent); font-size: .84rem; font-weight: 750; }
+    .timeline-content p { margin: 7px 0 0; color: var(--muted); }
+    .education-card { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .education-card h3 { margin: 0 0 5px; }
+    .education-card p { margin: 0; color: var(--muted); }
+    .year-pill { white-space: nowrap; padding: 6px 10px; background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; font-size: .8rem; font-weight: 750; }
+    .contact-box { background: #142b52; color: white; border-radius: 26px; padding: 38px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-box h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.045em; }
+    .contact-box p { color: #cbd5e1; margin: 0; max-width: 560px; }
+    .contact-box .btn { background: white; color: #142b52; border-color: white; white-space: nowrap; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .socials { display: flex; gap: 17px; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .hero-card { max-width: 520px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1120px); }
+      nav { height: 64px; }
+      .menu-btn { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 54px 0; }
+      section { padding: 54px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .contact-box { padding: 27px; }
+      .education-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Purv<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Computer Engineering Student · 2023–2027</div>
+          <h1>Hi, I'm Purv.<br />I turn data into <span>insights.</span></h1>
+          <p class="hero-copy">
+            I’m a Computer Engineering undergraduate interested in Data Science, AI/ML and Data Analytics.
+            I enjoy working with data, building practical projects and learning how technology can solve real-world problems.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+            <!-- Add your resume PDF to this project folder and update the href, e.g. href="Purv-Mandaviya-Resume.pdf" -->
+            <a class="btn btn-secondary" href="Purv-Mandaviya-Resume.pdf" download>Download resume ↓</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="avatar" aria-label="Initials PM">PM</div>
+          <h2>Purv Mandaviya</h2>
+          <p>Data Science & AI/ML Enthusiast</p>
+          <div class="quick-facts">
+            <div class="fact"><strong>8.22</strong><small>CGPA</small></div>
+            <div class="fact"><strong>2027</strong><small>Expected graduation</small></div>
+            <div class="fact"><strong>Python · SQL</strong><small>Core tools</small></div>
+            <div class="fact"><strong>India</strong><small>Based in Gujarat</small></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">About me</div>
+          <h2 class="section-title">Curious about data. Focused on practical learning.</h2>
+          <p class="section-desc">A short introduction to my interests, approach and the areas I’m developing.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I’m pursuing a B.E. in Computer Engineering at Government Engineering College, Bhavnagar.
+              My interests include exploring datasets, understanding patterns, creating useful visualizations
+              and applying machine-learning concepts to practical problems.
+            </p>
+            <p>
+              I’m currently strengthening my foundations in Python, SQL, data analytics and machine learning.
+              I value clear problem-solving, continuous improvement and explaining technical work in a simple way.
+            </p>
+          </div>
+          <div class="panel focus-list">
+            <div class="focus-item"><div class="icon">01</div><div><strong>Data Science & Analytics</strong><small>Data cleaning, exploration, SQL and visualization.</small></div></div>
+            <div class="focus-item"><div class="icon">02</div><div><strong>AI & Machine Learning</strong><small>Building foundations in supervised and unsupervised learning.</small></div></div>
+            <div class="focus-item"><div class="icon">03</div><div><strong>Data-oriented software</strong><small>Interested in Python workflows, databases and data engineering concepts.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Technical toolkit</div>
+          <h2 class="section-title">Skills I'm building and using</h2>
+          <p class="section-desc">A transparent snapshot of my current technical foundation. I keep this section aligned with what I can explain and demonstrate.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java (Basic)</span></div></div>
+          <div class="skill-card"><h3>Data & Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">DBMS</span><span class="tag">Excel</span></div></div>
+          <div class="skill-card"><h3>Data Science & ML</h3><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Regression</span><span class="tag">Decision Trees</span><span class="tag">KNN</span><span class="tag">Naive Bayes</span><span class="tag">K-Means</span></div></div>
+          <div class="skill-card"><h3>Web & Tools</h3><div class="tags"><span class="tag">PHP</span><span class="tag">REST APIs</span><span class="tag">Bootstrap</span><span class="tag">GitHub</span></div></div>
+          <div class="skill-card"><h3>Core Concepts</h3><div class="tags"><span class="tag">Data Structures</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Problem Solving</span></div></div>
+          <div class="skill-card"><h3>Currently Exploring</h3><div class="tags"><span class="tag">Applied ML</span><span class="tag">Data Engineering</span><span class="tag">AI Automation</span></div></div>
+        </div>
+        <p class="note">Note: Machine-learning items represent foundational academic knowledge. Add tools such as Pandas, NumPy, scikit-learn or Power BI only after you have hands-on practice and can discuss your work with them.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Selected work</div>
+          <h2 class="section-title">Projects that show how I learn by building</h2>
+          <p class="section-desc">A selection of academic and practical projects. Repository and demo links can be added when the public versions are ready.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project">
+            <div class="project-top"><div class="project-symbol">↗</div><span class="project-type">Data & Web Application</span></div>
+            <h3>Live Cricket Analytics Platform</h3>
+            <p>A live cricket data platform built around a PHP and MySQL backend, REST APIs and a Bootstrap interface. The database design includes 15+ tables to organize platform data.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Bootstrap</span></div>
+            <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-symbol">⌁</div><span class="project-type">Geospatial & Environmental Data</span></div>
+            <h3>Deforestation Monitoring System</h3>
+            <p>An academic project focused on monitoring deforestation using NDVI-based visualization and trend analysis. My contributions included visualization tuning, average NDVI and trend views, export support and testing/QA.</p>
+            <div class="tags"><span class="tag">NDVI</span><span class="tag">Data Visualization</span><span class="tag">Trend Analysis</span><span class="tag">QA</span></div>
+            <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-symbol">▤</div><span class="project-type">Workflow & Trend Analytics</span></div>
+            <h3>Complaint Workflow & Trend Analytics</h3>
+            <p>A complaint workflow concept covering 9 departments, 20+ locations and an 8-stage process. The project focuses on organizing complaint movement and making workflow information easier to track and analyze.</p>
+            <div class="tags"><span class="tag">Workflow Analysis</span><span class="tag">Data Organization</span><span class="tag">Analytics</span></div>
+            <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-symbol">✳</div><span class="project-type">Personal Learning Project</span></div>
+            <h3>Acne Journey Analytics</h3>
+            <p>A personal tracking application concept for recording habits and skin observations, with dashboards and reports. The project explores structured data capture and analytics over time.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
+            <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+          </article>
+        </div>
+        <p class="note">Before publishing, replace the generic GitHub profile links on each project card with the exact repository URL. Add screenshots, a short README and a live demo where available.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Experience</div>
+          <h2 class="section-title">Learning through practical exposure</h2>
+        </div>
+        <div class="panel timeline">
+          <div class="timeline-item">
+            <div class="timeline-mark"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">Mantra Electricals · Entry-Level Data Analyst Internship</div>
+              <h3>Data and database fundamentals</h3>
+              <p>Practical exposure to Excel, SQL and DBMS concepts through a short, introductory internship experience.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-mark"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">Academic project · Government Engineering College, Bhavnagar</div>
+              <h3>Deforestation Monitoring System</h3>
+              <p>Contributed to NDVI visualization improvements, average and trend analysis, export functionality, testing and project packaging.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Education</div>
+          <h2 class="section-title">Academic background</h2>
+        </div>
+        <div class="panel education-card">
+          <div>
+            <h3>B.E. in Computer Engineering</h3>
+            <p>Government Engineering College, Bhavnagar</p>
+            <p>Gujarat, India</p>
+            <p style="margin-top:10px;">Current CGPA: <strong>8.22</strong></p>
+          </div>
+          <span class="year-pill">2023 – 2027</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Let's connect and build something useful.</h2>
+            <p>I’m interested in internship opportunities and learning experiences related to Data Science, AI/ML, Data Analytics and Python.</p>
+          </div>
+          <!-- Replace the email address below with your professional email before publishing. -->
+          <a class="btn" href="mailto:YOUR.EMAIL@example.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Purv Mandaviya. Built with HTML, CSS & JavaScript.</span>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/purv-kb-mandaviya/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://leetcode.com/u/Purvkb/" target="_blank" rel="noopener">LeetCode ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
