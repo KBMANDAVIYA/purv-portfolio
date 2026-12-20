@@ -218,7 +218,7 @@
 
   <div class="nav-wrap">
     <nav class="container" aria-label="Main navigation">
-      <a class="brand" href="#home">Purv<span>.</span></a>
+      <a class="brand" id="brandLogo" href="#home" aria-label="Purv, back to home">Purv<span>.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <div class="nav-links" id="navLinks">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
@@ -437,6 +437,8 @@
       const activePointer = !reduceMotion && !coarsePointer;
       let width = 0, height = 0, particles = [], raf = 0;
       const pointer = { x: -1000, y: -1000, active: false };
+      const shootingStars = [];
+      let burstOrigin = { x: 70, y: 36 };
       const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
 
       function resize() {
@@ -454,6 +456,33 @@
           r: Math.random() * 1.7 + .7
         }));
         if (reduceMotion) drawStill();
+      }
+
+      function launchLogoBurst() {
+        const logo = document.getElementById('brandLogo');
+        const rect = logo.getBoundingClientRect();
+        burstOrigin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+
+        // Send the existing background points outward from the logo like a starburst.
+        particles.forEach(p => {
+          const dx = p.x - burstOrigin.x;
+          const dy = p.y - burstOrigin.y;
+          const dist = Math.max(24, Math.hypot(dx, dy));
+          const power = 2.1 + Math.random() * 3.2;
+          p.vx += (dx / dist) * power;
+          p.vy += (dy / dist) * power;
+        });
+
+        // Add a brief volley of shooting-star streaks travelling away from the logo.
+        for (let i = 0; i < 24; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 5 + Math.random() * 8;
+          shootingStars.push({
+            x: burstOrigin.x, y: burstOrigin.y,
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            life: 1, length: 18 + Math.random() * 42
+          });
+        }
       }
 
       function drawStill() {
@@ -498,6 +527,32 @@
             }
           }
         }
+        // Draw and fade the shooting-star trails from the logo hover burst.
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const star = shootingStars[i];
+          star.x += star.vx;
+          star.y += star.vy;
+          star.vx *= .985;
+          star.vy *= .985;
+          star.life -= .018;
+          const tailX = star.x - star.vx * star.length / 8;
+          const tailY = star.y - star.vy * star.length / 8;
+          const trail = ctx.createLinearGradient(tailX, tailY, star.x, star.y);
+          trail.addColorStop(0, 'rgba(98, 165, 255, 0)');
+          trail.addColorStop(1, `rgba(112, 235, 230, ${Math.max(0, star.life)})`);
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(star.x, star.y);
+          ctx.strokeStyle = trail;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, 1.7, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(220, 250, 255, ${Math.max(0, star.life)})`;
+          ctx.fill();
+          if (star.life <= 0) shootingStars.splice(i, 1);
+        }
+
         if (activePointer && pointer.active) {
           const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 165);
           glow.addColorStop(0, 'rgba(72, 206, 230, .11)');
@@ -516,6 +571,10 @@
         window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
 
         // Gentle 3D tilt on the profile card; disabled on touch/reduced-motion devices.
+        const logo = document.getElementById('brandLogo');
+        logo.addEventListener('pointerenter', launchLogoBurst);
+        logo.addEventListener('focus', launchLogoBurst);
+
         const card = document.getElementById('heroCard');
         card.addEventListener('pointermove', e => {
           const r = card.getBoundingClientRect();
