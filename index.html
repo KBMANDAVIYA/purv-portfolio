@@ -205,7 +205,10 @@
       .contact-box { padding: 27px; }
       .education-card { flex-direction: column; }
     }
-    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    @media (pointer: coarse) {
+      #game-bg { opacity: .82; }
+    }
+    @media (prefers-reduced-motion: reduce) {
       #game-bg { opacity: .38; }
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -434,7 +437,7 @@
       const ctx = canvas.getContext('2d', { alpha: true });
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-      const activePointer = !reduceMotion && !coarsePointer;
+      const activePointer = !reduceMotion;
       let width = 0, height = 0, particles = [], raf = 0;
       const pointer = { x: -1000, y: -1000, active: false };
       const shootingStars = [];
@@ -561,25 +564,30 @@
         raf = requestAnimationFrame(frame);
       }
 
-      if (activePointer) {
-        window.addEventListener('pointermove', e => {
-          pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
-          document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-          document.documentElement.style.setProperty('--my', e.clientY + 'px');
-        }, { passive: true });
-        window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
-
-        // Gentle 3D tilt on the profile card; disabled on touch/reduced-motion devices.
-        // Trigger the same starburst from the logo and every navigation link.
-        const navHotspots = [
-          document.getElementById('brandLogo'),
-          ...document.querySelectorAll('#navLinks a')
-        ];
-        navHotspots.forEach(item => {
-          item.addEventListener('pointerenter', () => launchNavBurst(item));
-          item.addEventListener('focus', () => launchNavBurst(item));
+      // Starburst activation for desktop hover, keyboard focus, and mobile/tablet taps.
+      const navHotspots = [
+        document.getElementById('brandLogo'),
+        ...document.querySelectorAll('#navLinks a')
+      ];
+      navHotspots.forEach(item => {
+        item.addEventListener('pointerenter', () => {
+          if (!coarsePointer) launchNavBurst(item);
         });
+        item.addEventListener('pointerdown', () => launchNavBurst(item), { passive: true });
+        item.addEventListener('focus', () => launchNavBurst(item));
+      });
 
+      if (activePointer) {
+        if (!coarsePointer) {
+          window.addEventListener('pointermove', e => {
+            pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+            document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+            document.documentElement.style.setProperty('--my', e.clientY + 'px');
+          }, { passive: true });
+          window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+        }
+
+        // Gentle 3D tilt on the profile card for mouse/trackpad users.
         const card = document.getElementById('heroCard');
         card.addEventListener('pointermove', e => {
           const r = card.getBoundingClientRect();
