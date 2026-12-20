@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Purv Mandaviya — Computer Engineering student focused on Data Science, AI/ML and data analytics." />
+  <meta name="description" content="Purv Mandaviya — Computer Engineering student focused on Data Science, AI/ML, Data Analytics and data-oriented software." />
   <meta name="theme-color" content="#070b18" />
   <title>Purv Mandaviya | Data Science & AI/ML</title>
   <style>
@@ -185,6 +185,38 @@
     .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
     .socials { display: flex; gap: 17px; }
     .socials a:hover { color: var(--cyan); }
+
+    /* Contact section layout */
+    .contact-intro { max-width: 760px; margin-bottom: 34px; }
+    .contact-intro .kicker { margin-bottom: 8px; }
+    .desktop-break { display: initial; }
+    .contact-intro h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.15; letter-spacing: -.055em; margin: 8px 0 14px; }
+    .contact-intro p { color: var(--muted); margin: 0; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .contact-panel {
+      min-width: 0; padding: 26px; border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(17, 28, 52, .88), rgba(10, 18, 36, .82));
+      border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(0, 0, 0, .13);
+    }
+    .contact-panel h3 { margin: 16px 0 18px; font-size: 1.08rem; }
+    .contact-panel p { color: var(--muted); margin: 0 0 18px; }
+    .contact-links { display: grid; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px; min-height: 54px;
+      padding: 13px 15px; border-radius: 12px; color: #dce7f8;
+      background: rgba(255, 255, 255, .035); border: 1px solid var(--line);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      overflow-wrap: anywhere;
+    }
+    .contact-link:hover { border-color: rgba(98, 165, 255, .55); background: rgba(98, 165, 255, .08); transform: translateY(-2px); color: var(--cyan); }
+    .contact-link .contact-link-icon { color: var(--cyan); font-weight: 800; flex: 0 0 auto; }
+    @media (max-width: 700px) {
+      .desktop-break { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-panel { padding: 22px; }
+      .contact-intro { margin-bottom: 24px; }
+    }
+
     @media (max-width: 800px) {
       .hero-grid, .about-grid { grid-template-columns: 1fr; }
       .hero { min-height: auto; padding-top: 65px; }
@@ -235,10 +267,10 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow"><span class="dot"></span> Computer Engineering Student · 2023–2027</div>
-          <h1>Hi, I'm Purv.<br />I turn data into <span>insights.</span></h1>
+          <h1>Hi, I'm Purv.<br /><span>Exploring Data.</span><br />Building Solutions.</h1>
           <p class="hero-copy">
-            I’m a Computer Engineering undergraduate interested in Data Science, AI/ML and Data Analytics.
-            I enjoy working with data, building practical projects and learning how technology can solve real-world problems.
+            I’m a Computer Engineering undergraduate interested in Data Science, AI/ML, Data Analytics and Data Engineering.
+            I enjoy exploring data, finding patterns and building practical applications that connect software with real-world problems.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
@@ -249,12 +281,12 @@
         <aside class="hero-card" id="heroCard">
           <div class="avatar" aria-label="Initials PM">PM</div>
           <h2>Purv Mandaviya</h2>
-          <p>Data Science & AI/ML Enthusiast</p>
+          <p>Computer Engineering Student | Data Science & AI/ML Enthusiast</p>
           <div class="quick-facts">
             <div class="fact"><strong>8.22</strong><small>CGPA</small></div>
             <div class="fact"><strong>2027</strong><small>Expected graduation</small></div>
             <div class="fact"><strong>Python · SQL</strong><small>Core tools</small></div>
-            <div class="fact"><strong>India</strong><small>Based in Gujarat</small></div>
+            <div class="fact"><strong>Gujarat</strong><small>India</small></div>
           </div>
         </aside>
       </div>
@@ -264,25 +296,26 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">About me</div>
-          <h2 class="section-title">Curious about data. Focused on practical learning.</h2>
-          <p class="section-desc">A short introduction to my interests, approach and the areas I’m developing.</p>
+          <h2 class="section-title">Exploring data. Building skills. Creating practical solutions.</h2>
+          <p class="section-desc">A little about my academic background, technical interests and approach to learning.</p>
         </div>
         <div class="about-grid">
           <div class="panel">
             <p>
               I’m pursuing a B.E. in Computer Engineering at Government Engineering College, Bhavnagar.
-              My interests include exploring datasets, understanding patterns, creating useful visualizations
-              and applying machine-learning concepts to practical problems.
+              I’m interested in how data can be collected, organized, analysed and transformed into useful insights.
+              My learning so far has included Python, SQL, database concepts, data analytics and introductory machine-learning methods.
             </p>
             <p>
-              I’m currently strengthening my foundations in Python, SQL, data analytics and machine learning.
-              I value clear problem-solving, continuous improvement and explaining technical work in a simple way.
+              Through academic and personal projects, I’ve worked with structured data, application workflows,
+              visualizations and database-backed systems. I’m continuing to strengthen my foundations and learn
+              how to build reliable, useful technology through consistent practice.
             </p>
           </div>
           <div class="panel focus-list">
-            <div class="focus-item"><div class="icon">01</div><div><strong>Data Science & Analytics</strong><small>Data cleaning, exploration, SQL and visualization.</small></div></div>
-            <div class="focus-item"><div class="icon">02</div><div><strong>AI & Machine Learning</strong><small>Building foundations in supervised and unsupervised learning.</small></div></div>
-            <div class="focus-item"><div class="icon">03</div><div><strong>Data-oriented software</strong><small>Interested in Python workflows, databases and data engineering concepts.</small></div></div>
+            <div class="focus-item"><div class="icon">01</div><div><strong>Data Science & Analytics</strong><small>Python, SQL, data exploration, organizing datasets and visualization.</small></div></div>
+            <div class="focus-item"><div class="icon">02</div><div><strong>AI & Machine Learning</strong><small>Learning core supervised and unsupervised machine-learning concepts.</small></div></div>
+            <div class="focus-item"><div class="icon">03</div><div><strong>Data Engineering</strong><small>Exploring databases, data workflows, automation and data-oriented software.</small></div></div>
           </div>
         </div>
       </div>
@@ -292,16 +325,16 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">Technical toolkit</div>
-          <h2 class="section-title">Skills I'm building and using</h2>
-          <p class="section-desc">A transparent snapshot of my current technical foundation. I keep this section aligned with what I can explain and demonstrate.</p>
+          <h2 class="section-title">Skills and technologies</h2>
+          <p class="section-desc">A realistic snapshot of the tools and concepts I have studied, practised or used in projects.</p>
         </div>
         <div class="skills-grid">
-          <div class="skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java (Basic)</span></div></div>
-          <div class="skill-card"><h3>Data & Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">DBMS</span><span class="tag">Excel</span></div></div>
-          <div class="skill-card"><h3>Data Science & ML</h3><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Regression</span><span class="tag">Decision Trees</span><span class="tag">KNN</span><span class="tag">Naive Bayes</span><span class="tag">K-Means</span></div></div>
-          <div class="skill-card"><h3>Web & Tools</h3><div class="tags"><span class="tag">PHP</span><span class="tag">REST APIs</span><span class="tag">Bootstrap</span><span class="tag">GitHub</span></div></div>
+          <div class="skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">Java (Basic)</span><span class="tag">PHP</span></div></div>
+          <div class="skill-card"><h3>Data & Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">DBMS</span><span class="tag">Excel</span><span class="tag">SQLite</span></div></div>
+          <div class="skill-card"><h3>Data Science & ML</h3><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Regression</span><span class="tag">Decision Trees</span><span class="tag">KNN</span><span class="tag">Naive Bayes</span><span class="tag">K-Means</span></div></div>
+          <div class="skill-card"><h3>Web & Development Tools</h3><div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Bootstrap</span><span class="tag">GitHub</span></div></div>
           <div class="skill-card"><h3>Core Concepts</h3><div class="tags"><span class="tag">Data Structures</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Problem Solving</span></div></div>
-          <div class="skill-card"><h3>Currently Exploring</h3><div class="tags"><span class="tag">Applied ML</span><span class="tag">Data Engineering</span><span class="tag">AI Automation</span></div></div>
+          <div class="skill-card"><h3>Currently Exploring</h3><div class="tags"><span class="tag">Applied ML</span><span class="tag">Data Engineering</span><span class="tag">AI Automation</span><span class="tag">Data Workflows</span></div></div>
         </div>
       </div>
     </section>
@@ -310,36 +343,36 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">Selected work</div>
-          <h2 class="section-title">Projects that show how I learn by building</h2>
-          <p class="section-desc">A selection of academic and practical projects. Repository and demo links can be added when the public versions are ready.</p>
+          <h2 class="section-title">Learning by building</h2>
+          <p class="section-desc">Academic and personal projects that reflect my experience with data, databases, analytics and application development.</p>
         </div>
         <div class="projects-grid">
           <article class="project">
             <div class="project-top"><div class="project-symbol">↗</div><span class="project-type">Data & Web Application</span></div>
             <h3>Live Cricket Analytics Platform</h3>
-            <p>A live cricket data platform built around a PHP and MySQL backend, REST APIs and a Bootstrap interface. The database design includes 15+ tables to organize platform data.</p>
-            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Bootstrap</span></div>
+            <p>A cricket data platform developed with a PHP and MySQL backend, REST APIs and a Bootstrap interface. Its database design uses 15+ tables to organize platform data and support structured access to cricket information.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">REST APIs</span><span class="tag">Bootstrap</span></div>
             <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
           </article>
           <article class="project">
             <div class="project-top"><div class="project-symbol">⌁</div><span class="project-type">Geospatial & Environmental Data</span></div>
             <h3>Deforestation Monitoring System</h3>
-            <p>An academic project focused on monitoring deforestation using NDVI-based visualization and trend analysis. My contributions included visualization tuning, average NDVI and trend views, export support and testing/QA.</p>
-            <div class="tags"><span class="tag">NDVI</span><span class="tag">Data Visualization</span><span class="tag">Trend Analysis</span><span class="tag">QA</span></div>
+            <p>An academic project using NDVI-based visualization to support deforestation monitoring and trend analysis. My work included tuning visualizations, presenting average NDVI and trends, supporting PNG/TIFF/CSV exports, testing and project packaging.</p>
+            <div class="tags"><span class="tag">NDVI</span><span class="tag">Data Visualization</span><span class="tag">Trend Analysis</span><span class="tag">PNG/TIFF/CSV</span><span class="tag">Testing & QA</span></div>
             <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
           </article>
           <article class="project">
             <div class="project-top"><div class="project-symbol">▤</div><span class="project-type">Workflow & Trend Analytics</span></div>
             <h3>Complaint Workflow & Trend Analytics</h3>
-            <p>A complaint workflow concept covering 9 departments, 20+ locations and an 8-stage process. The project focuses on organizing complaint movement and making workflow information easier to track and analyze.</p>
-            <div class="tags"><span class="tag">Workflow Analysis</span><span class="tag">Data Organization</span><span class="tag">Analytics</span></div>
+            <p>A complaint-management workflow covering 9 departments, 20+ locations and an 8-stage process. The project focuses on structuring complaint information, tracking its progress and making workflow data easier to review and analyse.</p>
+            <div class="tags"><span class="tag">Workflow Analysis</span><span class="tag">Data Organization</span><span class="tag">Process Tracking</span><span class="tag">Analytics</span></div>
             <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
           </article>
           <article class="project">
             <div class="project-top"><div class="project-symbol">✳</div><span class="project-type">Personal Learning Project</span></div>
-            <h3>Acne Journey Analytics</h3>
-            <p>A personal tracking application concept for recording habits and skin observations, with dashboards and reports. The project explores structured data capture and analytics over time.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">Pandas</span></div>
+            <h3>Habit & Lifestyle Analytics Platform</h3>
+            <p>A personal tracking application for recording habits and skin observations over time. The project explores habit tracking, structured data storage and report generation through a web application.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">Pandas</span><span class="tag">Data Reporting</span></div>
             <div class="project-links"><a href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
           </article>
         </div>
@@ -350,15 +383,16 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">Experience</div>
-          <h2 class="section-title">Learning through practical exposure</h2>
+          <h2 class="section-title">Practical exposure and academic work</h2>
+          <p class="section-desc">Early experience that has helped me connect classroom concepts with practical tasks.</p>
         </div>
         <div class="panel timeline">
           <div class="timeline-item">
             <div class="timeline-mark"></div>
             <div class="timeline-content">
               <div class="timeline-meta">Mantra Electricals · Entry-Level Data Analyst Internship</div>
-              <h3>Data and database fundamentals</h3>
-              <p>Practical exposure to Excel, SQL and DBMS concepts through a short, introductory internship experience.</p>
+              <h3>Introductory exposure to data analysis</h3>
+              <p>Gained introductory, practical exposure to Excel, SQL and DBMS concepts during a short internship experience. This helped me understand how spreadsheets, queries and database fundamentals are used in data-related work.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -366,7 +400,7 @@
             <div class="timeline-content">
               <div class="timeline-meta">Academic project · Government Engineering College, Bhavnagar</div>
               <h3>Deforestation Monitoring System</h3>
-              <p>Contributed to NDVI visualization improvements, average and trend analysis, export functionality, testing and project packaging.</p>
+              <p>Contributed to NDVI visualization tuning, average NDVI and trend views, PNG/TIFF/CSV export support, testing and quality checks, and project packaging.</p>
             </div>
           </div>
         </div>
@@ -393,12 +427,36 @@
 
     <section id="contact">
       <div class="container">
-        <div class="contact-box">
-          <div>
-            <h2>Let's connect and build something useful.</h2>
-            <p>I’m interested in internship opportunities and learning experiences related to Data Science, AI/ML, Data Analytics and Python.</p>
+        <div class="contact-intro">
+          <div class="kicker">Contact</div>
+          <h2>Let's connect and build<br class="desktop-break" /> something useful.</h2>
+          <p>I'm interested in connecting with people working in technology, data and software development.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Have an opportunity or project to discuss?</h3>
+            <p>I'm open to relevant internship opportunities, collaborative projects and learning experiences related to Data Science, AI/ML, Data Analytics, Python development and data engineering.</p>
+            <a class="btn btn-primary" href="mailto:purvkbmandaviya@gmail.com">Email Me ↗</a>
           </div>
-          <a class="btn" href="mailto:purvkbmandaviya@gmail.com">Email me ↗</a>
+
+          <div class="contact-panel">
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:purvkbmandaviya@gmail.com">
+                <span class="contact-link-icon" aria-hidden="true">✉</span>
+                <span>purvkbmandaviya@gmail.com</span>
+              </a>
+              <a class="contact-link" href="https://github.com/KBMANDAVIYA" target="_blank" rel="noopener noreferrer">
+                <span>GitHub ↗</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/purv-kb-mandaviya-2562b5304/" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn ↗</span>
+              </a>
+              <a class="contact-link" href="https://leetcode.com/u/Purvkb/" target="_blank" rel="noopener noreferrer">
+                <span>LeetCode ↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
